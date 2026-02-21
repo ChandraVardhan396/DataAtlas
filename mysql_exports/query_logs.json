@@ -1,0 +1,16 @@
+[
+    {
+        "timestamp": "2026-02-20T19:31:06.865428",
+        "structured_query": {
+            "entity": "students",
+            "filters": [
+                {
+                    "column": "name",
+                    "operator": "=",
+                    "value": "Chandra"
+                }
+            ]
+        },
+        "suggested_sql": "SELECT * FROM students WHERE name = 'Chandra';"
+    }
+]

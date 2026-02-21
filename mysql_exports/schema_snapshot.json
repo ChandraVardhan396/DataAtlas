@@ -1,0 +1,62 @@
+{
+    "feedback": {
+        "Feedback": {
+            "type": "varchar",
+            "nullable": "YES",
+            "key": "",
+            "default": null,
+            "extra": ""
+        },
+        "Name": {
+            "type": "varchar",
+            "nullable": "YES",
+            "key": "",
+            "default": null,
+            "extra": ""
+        },
+        "Subject": {
+            "type": "varchar",
+            "nullable": "YES",
+            "key": "",
+            "default": null,
+            "extra": ""
+        }
+    },
+    "students": {
+        "email": {
+            "type": "varchar",
+            "nullable": "YES",
+            "key": "",
+            "default": null,
+            "extra": ""
+        },
+        "id": {
+            "type": "int",
+            "nullable": "YES",
+            "key": "",
+            "default": null,
+            "extra": ""
+        },
+        "name": {
+            "type": "varchar",
+            "nullable": "YES",
+            "key": "",
+            "default": null,
+            "extra": ""
+        },
+        "password": {
+            "type": "varchar",
+            "nullable": "YES",
+            "key": "",
+            "default": null,
+            "extra": ""
+        },
+        "phone_number": {
+            "type": "varchar",
+            "nullable": "YES",
+            "key": "",
+            "default": null,
+            "extra": ""
+        }
+    }
+}

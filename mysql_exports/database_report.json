@@ -1,0 +1,17 @@
+{
+    "database": "java_db",
+    "generated_at": "2026-02-21T06:40:34.079564",
+    "total_tables": 2,
+    "tables": [
+        {
+            "table_name": "feedback",
+            "row_count": 1,
+            "column_count": 3
+        },
+        {
+            "table_name": "students",
+            "row_count": 8,
+            "column_count": 5
+        }
+    ]
+}
