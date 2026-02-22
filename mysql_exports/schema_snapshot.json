@@ -1,28 +1,5 @@
 {
-    "feedback": {
-        "Feedback": {
-            "type": "varchar",
-            "nullable": "YES",
-            "key": "",
-            "default": null,
-            "extra": ""
-        },
-        "Name": {
-            "type": "varchar",
-            "nullable": "YES",
-            "key": "",
-            "default": null,
-            "extra": ""
-        },
-        "Subject": {
-            "type": "varchar",
-            "nullable": "YES",
-            "key": "",
-            "default": null,
-            "extra": ""
-        }
-    },
-    "students": {
+    "users": {
         "email": {
             "type": "varchar",
             "nullable": "YES",
@@ -45,13 +22,6 @@
             "extra": ""
         },
         "password": {
-            "type": "varchar",
-            "nullable": "YES",
-            "key": "",
-            "default": null,
-            "extra": ""
-        },
-        "phone_number": {
             "type": "varchar",
             "nullable": "YES",
             "key": "",

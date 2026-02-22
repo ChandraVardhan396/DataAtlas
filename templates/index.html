@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Data Assistant</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- USER ICON MENU -->
+<div class="user-menu">
+  <div class="avatar" id="avatarLetter" onclick="toggleMenu()">A</div>
+
+  <div class="menu-popup" id="menuPopup">
+    <div onclick="openProfile()">👤 Profile</div>
+    <div onclick="logout()">🚪 Logout</div>
+  </div>
+</div>
+
+<div class="app">
+
+
+
+  <!-- LEFT CHAT -->
+  <div class="chat-panel" id="chatPanel">
+      <div class="brand-header">
+    <img src="./static/assets/logo.png" alt="DataAtlas AI Logo" style="object-fit: contain; width: 50px; scale: 1.5;">
+    <h1>DataAtlas AI</h1>
+</div>
+  </div>
+
+  <!-- RIGHT RESULT PANEL -->
+  <div class="result-panel">
+
+    <div class="action-buttons">
+      <button onclick="generateGraph()" style="color: white;">Data Quality Graph</button>
+      <button onclick="generateER()">Generate ER Diagram</button>
+    </div>
+
+    <br><br>
+
+    <div class="Result">
+    </div>
+
+</div>
+
+</div>
+
+<!-- INPUT BAR -->
+<div class="input-box">
+  <input id="userInput" placeholder="Type your question..." autocomplete="off">
+  <button onclick="sendMessage()">➤</button>
+</div>
+
+<script>
+
+/* =========================
+   USER AVATAR
+========================= */
+
+const userName = "Admin";
+document.getElementById("avatarLetter").innerText =
+  userName.charAt(0).toUpperCase();
+
+function toggleMenu(){
+  const menu = document.getElementById("menuPopup");
+  menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+
+function openProfile(){
+  alert("Profile page coming soon 😄");
+}
+
+function logout(){
+  window.location.href = "/";
+}
+
+/* =========================
+   MAIN SEND FUNCTION
+========================= */
+
+async function sendMessage() {
+
+    const input = document.getElementById("userInput");
+    const query = input.value.trim();
+    const chatPanel = document.getElementById("chatPanel");
+
+    if (!query) return;
+
+    chatPanel.innerHTML += `<div class="user-msg">${query}</div>`;
+
+    const loadingId = "loading-" + Date.now();
+    chatPanel.innerHTML += `<div class="ai-msg" id="${loadingId}">⏳ Processing...</div>`;
+    chatPanel.scrollTop = chatPanel.scrollHeight;
+
+    try {
+        const response = await fetch("/ask", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ query: query })
+        });
+
+        const data = await response.json();
+        const loadingDiv = document.getElementById(loadingId);
+
+        if (!response.ok) {
+            loadingDiv.innerHTML =
+                `<span style="color:red;">${data.detail || "Backend error occurred."}</span>`;
+            return;
+        }
+
+        if (data.error) {
+            loadingDiv.innerHTML =
+                `<span style="color:red;">${data.error}</span>`;
+            return;
+        }
+
+        let resultHTML = "";
+
+        if (Array.isArray(data.result)) {
+
+            data.result.forEach(table => {
+
+                let tableHTML = "";
+
+                if (table.matching_rows_sample &&
+                    table.matching_rows_sample.length > 0) {
+
+                    tableHTML = "<table class='result-table'><tr>";
+
+                    Object.keys(table.matching_rows_sample[0]).forEach(key => {
+                        tableHTML += `<th>${key}</th>`;
+                    });
+
+                    tableHTML += "</tr>";
+
+                    table.matching_rows_sample.forEach(row => {
+                        tableHTML += "<tr>";
+                        Object.values(row).forEach(value => {
+                            tableHTML += `<td>${value || "N/A"}</td>`;
+                        });
+                        tableHTML += "</tr>";
+                    });
+
+                    tableHTML += "</table>";
+                }
+
+                resultHTML += `
+                    <div style="margin-bottom:20px;">
+                        <h4>Table: ${table.table_name}</h4>
+                        <p><b>Total Rows:</b> ${table.total_rows}</p>
+                        <p><b>Match Count:</b> ${table.match_count}</p>
+                        ${tableHTML}
+                    </div>
+                `;
+            });
+
+        } else {
+
+            let tableHTML = "";
+
+            if (data.result.matching_rows_sample &&
+                data.result.matching_rows_sample.length > 0) {
+
+                tableHTML = "<table class='result-table'><tr>";
+
+                Object.keys(data.result.matching_rows_sample[0]).forEach(key => {
+                    tableHTML += `<th>${key}</th>`;
+                });
+
+                tableHTML += "</tr>";
+
+                data.result.matching_rows_sample.forEach(row => {
+                    tableHTML += "<tr>";
+                    Object.values(row).forEach(value => {
+                        tableHTML += `<td>${value || "N/A"}</td>`;
+                    });
+                    tableHTML += "</tr>";
+                });
+
+                tableHTML += "</table>";
+            }
+
+            resultHTML = `
+                <p><b>Table:</b> ${data.result.table_name}</p>
+                <p><b>Total Rows:</b> ${data.result.total_rows}</p>
+                <p><b>Match Count:</b> ${data.result.match_count}</p>
+                ${tableHTML}
+            `;
+        }
+
+        // ===============================
+        // FINAL RENDER (Explanation First)
+        // ===============================
+
+        const uniqueId = "details-" + Date.now();
+
+        loadingDiv.innerHTML = `
+            <div class="chat-card">
+
+                <h4>Explanation</h4>
+                <pre>${data.explanation || "No explanation available."}</pre>
+
+                            <button class="know-more-btn" style="
+        background: linear-gradient(135deg, #2563eb, #1e40af);
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 600;
+        margin-top: 10px;
+        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+        transition: all 0.2s ease;
+    "
+                    data-target="${uniqueId}">
+                🔍 Know More
+            </button>
+
+                <div id="${uniqueId}" class="hidden-details" style="display:none; margin-top:15px;">
+
+                    <h4>Structured Query</h4>
+                    <pre>${JSON.stringify(data.structured_query, null, 2)}</pre>
+
+                    <h4>Suggested SQL</h4>
+                    <pre>${data.suggested_sql}</pre>
+
+                    <h4>Result Summary</h4>
+                    ${resultHTML}
+
+                </div>
+
+            </div>
+        `;
+
+        const button = loadingDiv.querySelector(".know-more-btn");
+        const section = loadingDiv.querySelector(`#${uniqueId}`);
+
+        button.addEventListener("click", () => {
+            if (section.style.display === "none") {
+                section.style.display = "block";
+                button.innerText = "Hide Details";
+            } else {
+                section.style.display = "none";
+                button.innerText = "🔍 Know More";
+            }
+        });
+
+        chatPanel.scrollTop = chatPanel.scrollHeight;
+
+    } catch (err) {
+        console.error("Frontend Error:", err);
+        const loadingDiv = document.getElementById(loadingId);
+        if (loadingDiv) {
+            loadingDiv.innerHTML =
+                `<span style="color:red;">Unexpected error occurred. Check console.</span>`;
+        }
+    }
+
+    input.value = "";
+}
+
+
+
+
+/* =========================
+   EXTRA FEATURES
+========================= */
+
+function exploreTables(){
+  alert("Table explorer coming soon 🚀");
+}
+
+async function generateER(){
+
+    const resultPanel = document.querySelector(".Result");
+
+    resultPanel.innerHTML = "<h3>Generating ER Diagram...</h3>";
+
+    const response = await fetch("/generate-er");
+    const data = await response.json();
+
+    resultPanel.innerHTML = `
+        <h3 style="color:white;">📊 ER Diagram</h3>
+        <div style="overflow:auto; max-height:600px; background-color:white;">
+            ${data.svg}
+        </div>
+        <br>
+        <a href="${data.download_url}" download>
+            <button>⬇ Download SVG</button>
+        </a>
+    `;
+}
+
+
+async function generateGraph() {
+    const resultPanel = document.querySelector(".Result");
+    resultPanel.innerHTML = "<h3>Analyzing Data Quality...</h3>";
+
+    try {
+        const response = await fetch("/data-quality");
+        const data = await response.json();
+
+        openInNewTab(encodeURIComponent(data.svg));
+        
+
+        // 1. Render in the current panel
+        resultPanel.innerHTML = `
+            <h3 style="color: white;">📊 Data Quality Report</h3>
+            <div class="quality-container">
+                ${data.svg}
+            </div>
+            <br>
+            <div style="display: flex; gap: 10px;">
+                <button onclick="openInNewTab(\`${encodeURIComponent(data.svg)}\`)">🖥️ View Full Screen</button>
+                <a href="/download-quality"><button>⬇ Download SVG</button></a>
+            </div>
+        `;
+
+    } catch (error) {
+        resultPanel.innerHTML = `
+            <h3 style="color:red;">Error generating data quality report</h3>
+            <p>Check backend server.</p>
+        `;
+    }
+}
+
+// Helper function to handle the new tab logic
+function openInNewTab(encodedSvg) {
+    const svgContent = decodeURIComponent(encodedSvg);
+    const blob = new Blob([svgContent], { type: 'image/svg+xml' });
+    const url = URL.createObjectURL(blob);
+    
+    // Open the Blob URL in a new tab
+    window.open(url, '_blank');
+    
+    // Clean up memory after a small delay
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+/* =========================
+   ENTER KEY SUPPORT
+========================= */
+
+document.getElementById("userInput")
+  .addEventListener("keypress", function(e) {
+      if (e.key === "Enter") {
+          sendMessage();
+      }
+  });
+
+</script>
+
+</body>
+</html>

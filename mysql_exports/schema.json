@@ -1,31 +1,5 @@
 {
-    "feedback": [
-        {
-            "COLUMN_NAME": "Feedback",
-            "DATA_TYPE": "varchar",
-            "IS_NULLABLE": "YES",
-            "COLUMN_KEY": "",
-            "COLUMN_DEFAULT": null,
-            "EXTRA": ""
-        },
-        {
-            "COLUMN_NAME": "Name",
-            "DATA_TYPE": "varchar",
-            "IS_NULLABLE": "YES",
-            "COLUMN_KEY": "",
-            "COLUMN_DEFAULT": null,
-            "EXTRA": ""
-        },
-        {
-            "COLUMN_NAME": "Subject",
-            "DATA_TYPE": "varchar",
-            "IS_NULLABLE": "YES",
-            "COLUMN_KEY": "",
-            "COLUMN_DEFAULT": null,
-            "EXTRA": ""
-        }
-    ],
-    "students": [
+    "users": [
         {
             "COLUMN_NAME": "email",
             "DATA_TYPE": "varchar",
@@ -52,14 +26,6 @@
         },
         {
             "COLUMN_NAME": "password",
-            "DATA_TYPE": "varchar",
-            "IS_NULLABLE": "YES",
-            "COLUMN_KEY": "",
-            "COLUMN_DEFAULT": null,
-            "EXTRA": ""
-        },
-        {
-            "COLUMN_NAME": "phone_number",
             "DATA_TYPE": "varchar",
             "IS_NULLABLE": "YES",
             "COLUMN_KEY": "",

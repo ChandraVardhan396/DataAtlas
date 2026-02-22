@@ -1,0 +1,188 @@
+<svg viewBox="-1660.506258437371 -373.92736387326335 3399.818630460498 523.9273638732634" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <!-- Soft Shadow -->
+        <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="3" />
+            <feOffset dx="0" dy="2" result="offsetblur" />
+            <feComponentTransfer>
+                <feFuncA type="linear" slope="0.1" />
+            </feComponentTransfer>
+            <feMerge>
+                <feMergeNode />
+                <feMergeNode in="SourceGraphic" />
+            </feMerge>
+        </filter>
+    </defs>
+
+    <rect width="100%" height="100%" fill="#FFFFFF" />
+    <line x1="-1424.8591703616903" y1="-30.0" x2="-1510.506258437371" y2="-133.35874467597063" stroke="#2C3E50" stroke-width="2" /><line x1="-1392.3983736684247" y1="-30.0" x2="-1344.3725873773828" y2="-219.53491343643813" stroke="#2C3E50" stroke-width="2" /><line x1="-1343.4313382329476" y1="-29.999999999999996" x2="-1233.3015691550368" y2="-88.40500674989667" stroke="#2C3E50" stroke-width="2" /><line x1="-761.2924714973593" y1="-30.000000000000004" x2="-870.6024836166742" y2="-83.50249848744845" stroke="#2C3E50" stroke-width="2" /><line x1="-729.8725181230336" y1="-30.0" x2="-874.4602640429977" y2="-175.20477851026328" stroke="#2C3E50" stroke-width="2" /><line x1="-712.5770567771322" y1="-30.0" x2="-763.5961202998488" y2="-151.69555507329994" stroke="#2C3E50" stroke-width="2" /><line x1="-699.0447781760383" y1="-30.000000000000004" x2="-692.8699898348684" y2="-223.92736387326335" stroke="#2C3E50" stroke-width="2" /><line x1="-685.2592288450826" y1="-30.0" x2="-626.8324255025761" y2="-148.90857553205225" stroke="#2C3E50" stroke-width="2" /><line x1="-666.870429434646" y1="-30.0" x2="-514.6159266242407" y2="-167.87184700452636" stroke="#2C3E50" stroke-width="2" /><line x1="-631.0508497470447" y1="-30.0" x2="-524.3046519796603" y2="-76.44561856488252" stroke="#2C3E50" stroke-width="2" /><line x1="-620.0" y1="-9.611511382387631" x2="-423.1051316606088" y2="-33.26722723460979" stroke="#2C3E50" stroke-width="2" /><line x1="-80.0" y1="-20.79486055890599" x2="-190.21130325903073" y2="-49.442719099991564" stroke="#2C3E50" stroke-width="2" /><line x1="-51.614322017669025" y1="-30.0" x2="-226.5247584249853" y2="-131.66389651351395" stroke="#2C3E50" stroke-width="2" /><line x1="-27.245344800201043" y1="-30.0" x2="-117.55705045849464" y2="-129.44271909999156" stroke="#2C3E50" stroke-width="2" /><line x1="-12.184488608733993" y1="-29.999999999999996" x2="-86.52475842498532" y2="-213.0366596501144" stroke="#2C3E50" stroke-width="2" /><line x1="-6.8886382452038615e-15" y1="-30.0" x2="-3.6739403974420595e-14" y2="-160.0" stroke="#2C3E50" stroke-width="2" /><line x1="12.184488608733979" y1="-30.000000000000004" x2="86.52475842498522" y2="-213.03665965011442" stroke="#2C3E50" stroke-width="2" /><line x1="27.245344800201018" y1="-30.0" x2="117.55705045849459" y2="-129.44271909999162" stroke="#2C3E50" stroke-width="2" /><line x1="51.61432201766898" y1="-30.0" x2="226.52475842498527" y2="-131.66389651351403" stroke="#2C3E50" stroke-width="2" /><line x1="80.0" y1="-20.794860558906024" x2="190.2113032590307" y2="-49.44271909999163" stroke="#2C3E50" stroke-width="2" /><line x1="780.0" y1="-27.74887926202988" x2="1262.2951628525052" y2="-195.03825729521998" stroke="#2C3E50" stroke-width="2" /><line x1="780.0" y1="-10.26194701544391" x2="1218.0669160366772" y2="-66.45469053528514" stroke="#2C3E50" stroke-width="2" /><line x1="780.0" y1="-17.594071822716785" x2="1422.78229330624" y2="-158.9585447577242" stroke="#2C3E50" stroke-width="2" /><line x1="712.577056777132" y1="-30.0" x2="789.034568419788" y2="-212.37377710262004" stroke="#2C3E50" stroke-width="2" /><line x1="780.0" y1="-14.846724944363636" x2="1589.3123720231267" y2="-165.04220221308688" stroke="#2C3E50" stroke-width="2" /><line x1="1320.0" y1="-29.221596902598414" x2="1218.0669160366772" y2="-66.45469053528514" stroke="#2C3E50" stroke-width="2" /><line x1="1378.8187960058947" y1="-30.0" x2="1262.2951628525052" y2="-195.03825729521998" stroke="#2C3E50" stroke-width="2" /><line x1="1404.2996669366148" y1="-30.0" x2="1422.78229330624" y2="-158.9585447577242" stroke="#2C3E50" stroke-width="2" /><line x1="1434.4116297803705" y1="-30.0" x2="1589.3123720231267" y2="-165.04220221308688" stroke="#2C3E50" stroke-width="2" />
+            <g filter="url(#shadow)">
+                <ellipse cx="-1510.506258437371" cy="-133.35874467597063" rx="70" ry="35" fill="#E1F5FE" stroke="#2C3E50" stroke-width="2" />
+                <text x="-1510.506258437371" y="-128.35874467597063" text-anchor="middle" font-size="14" font-weight="500" fill="#1E293B" style="" font-family="Segoe UI, sans-serif">Name</text>
+            </g>
+            
+            <g filter="url(#shadow)">
+                <ellipse cx="-1344.3725873773828" cy="-219.53491343643813" rx="70" ry="35" fill="#E1F5FE" stroke="#2C3E50" stroke-width="2" />
+                <text x="-1344.3725873773828" y="-214.53491343643813" text-anchor="middle" font-size="14" font-weight="500" fill="#1E293B" style="" font-family="Segoe UI, sans-serif">Subject</text>
+            </g>
+            
+            <g filter="url(#shadow)">
+                <ellipse cx="-1233.3015691550368" cy="-88.40500674989667" rx="70" ry="35" fill="#E1F5FE" stroke="#2C3E50" stroke-width="2" />
+                <text x="-1233.3015691550368" y="-83.40500674989667" text-anchor="middle" font-size="14" font-weight="500" fill="#1E293B" style="" font-family="Segoe UI, sans-serif">Feedback</text>
+            </g>
+            
+            <g filter="url(#shadow)">
+                <ellipse cx="-870.6024836166742" cy="-83.50249848744845" rx="70" ry="35" fill="#E1F5FE" stroke="#2C3E50" stroke-width="2" />
+                <text x="-870.6024836166742" y="-78.50249848744845" text-anchor="middle" font-size="14" font-weight="500" fill="#1E293B" style="" font-family="Segoe UI, sans-serif">order_id</text>
+            </g>
+            
+            <g filter="url(#shadow)">
+                <ellipse cx="-874.4602640429977" cy="-175.20477851026328" rx="70" ry="35" fill="#E1F5FE" stroke="#2C3E50" stroke-width="2" />
+                <text x="-874.4602640429977" y="-170.20477851026328" text-anchor="middle" font-size="14" font-weight="500" fill="#1E293B" style="" font-family="Segoe UI, sans-serif">customer_id</text>
+            </g>
+            
+            <g filter="url(#shadow)">
+                <ellipse cx="-763.5961202998488" cy="-151.69555507329994" rx="70" ry="35" fill="#E1F5FE" stroke="#2C3E50" stroke-width="2" />
+                <text x="-763.5961202998488" y="-146.69555507329994" text-anchor="middle" font-size="14" font-weight="500" fill="#1E293B" style="" font-family="Segoe UI, sans-serif">order_status</text>
+            </g>
+            
+            <g filter="url(#shadow)">
+                <ellipse cx="-692.8699898348684" cy="-223.92736387326335" rx="70" ry="35" fill="#E1F5FE" stroke="#2C3E50" stroke-width="2" />
+                <text x="-692.8699898348684" y="-218.92736387326335" text-anchor="middle" font-size="14" font-weight="500" fill="#1E293B" style="" font-family="Segoe UI, sans-serif">order_purchase_timestamp</text>
+            </g>
+            
+            <g filter="url(#shadow)">
+                <ellipse cx="-626.8324255025761" cy="-148.90857553205225" rx="70" ry="35" fill="#E1F5FE" stroke="#2C3E50" stroke-width="2" />
+                <text x="-626.8324255025761" y="-143.90857553205225" text-anchor="middle" font-size="14" font-weight="500" fill="#1E293B" style="" font-family="Segoe UI, sans-serif">order_approved_at</text>
+            </g>
+            
+            <g filter="url(#shadow)">
+                <ellipse cx="-514.6159266242407" cy="-167.87184700452636" rx="70" ry="35" fill="#E1F5FE" stroke="#2C3E50" stroke-width="2" />
+                <text x="-514.6159266242407" y="-162.87184700452636" text-anchor="middle" font-size="14" font-weight="500" fill="#1E293B" style="" font-family="Segoe UI, sans-serif">order_delivered_carrier_date</text>
+            </g>
+            
+            <g filter="url(#shadow)">
+                <ellipse cx="-524.3046519796603" cy="-76.44561856488252" rx="70" ry="35" fill="#E1F5FE" stroke="#2C3E50" stroke-width="2" />
+                <text x="-524.3046519796603" y="-71.44561856488252" text-anchor="middle" font-size="14" font-weight="500" fill="#1E293B" style="" font-family="Segoe UI, sans-serif">order_delivered_customer_date</text>
+            </g>
+            
+            <g filter="url(#shadow)">
+                <ellipse cx="-423.1051316606088" cy="-33.26722723460979" rx="70" ry="35" fill="#E1F5FE" stroke="#2C3E50" stroke-width="2" />
+                <text x="-423.1051316606088" y="-28.26722723460979" text-anchor="middle" font-size="14" font-weight="500" fill="#1E293B" style="" font-family="Segoe UI, sans-serif">order_estimated_delivery_date</text>
+            </g>
+            
+            <g filter="url(#shadow)">
+                <ellipse cx="-190.21130325903073" cy="-49.442719099991564" rx="70" ry="35" fill="#E1F5FE" stroke="#2C3E50" stroke-width="2" />
+                <text x="-190.21130325903073" y="-44.442719099991564" text-anchor="middle" font-size="14" font-weight="500" fill="#1E293B" style="" font-family="Segoe UI, sans-serif">product_id</text>
+            </g>
+            
+            <g filter="url(#shadow)">
+                <ellipse cx="-226.5247584249853" cy="-131.66389651351395" rx="70" ry="35" fill="#E1F5FE" stroke="#2C3E50" stroke-width="2" />
+                <text x="-226.5247584249853" y="-126.66389651351395" text-anchor="middle" font-size="14" font-weight="500" fill="#1E293B" style="" font-family="Segoe UI, sans-serif">product_category_name</text>
+            </g>
+            
+            <g filter="url(#shadow)">
+                <ellipse cx="-117.55705045849464" cy="-129.44271909999156" rx="70" ry="35" fill="#E1F5FE" stroke="#2C3E50" stroke-width="2" />
+                <text x="-117.55705045849464" y="-124.44271909999156" text-anchor="middle" font-size="14" font-weight="500" fill="#1E293B" style="" font-family="Segoe UI, sans-serif">product_name_lenght</text>
+            </g>
+            
+            <g filter="url(#shadow)">
+                <ellipse cx="-86.52475842498532" cy="-213.0366596501144" rx="70" ry="35" fill="#E1F5FE" stroke="#2C3E50" stroke-width="2" />
+                <text x="-86.52475842498532" y="-208.0366596501144" text-anchor="middle" font-size="14" font-weight="500" fill="#1E293B" style="" font-family="Segoe UI, sans-serif">product_description_lenght</text>
+            </g>
+            
+            <g filter="url(#shadow)">
+                <ellipse cx="-3.6739403974420595e-14" cy="-160.0" rx="70" ry="35" fill="#E1F5FE" stroke="#2C3E50" stroke-width="2" />
+                <text x="-3.6739403974420595e-14" y="-155.0" text-anchor="middle" font-size="14" font-weight="500" fill="#1E293B" style="" font-family="Segoe UI, sans-serif">product_photos_qty</text>
+            </g>
+            
+            <g filter="url(#shadow)">
+                <ellipse cx="86.52475842498522" cy="-213.03665965011442" rx="70" ry="35" fill="#E1F5FE" stroke="#2C3E50" stroke-width="2" />
+                <text x="86.52475842498522" y="-208.03665965011442" text-anchor="middle" font-size="14" font-weight="500" fill="#1E293B" style="" font-family="Segoe UI, sans-serif">product_weight_g</text>
+            </g>
+            
+            <g filter="url(#shadow)">
+                <ellipse cx="117.55705045849459" cy="-129.44271909999162" rx="70" ry="35" fill="#E1F5FE" stroke="#2C3E50" stroke-width="2" />
+                <text x="117.55705045849459" y="-124.44271909999162" text-anchor="middle" font-size="14" font-weight="500" fill="#1E293B" style="" font-family="Segoe UI, sans-serif">product_length_cm</text>
+            </g>
+            
+            <g filter="url(#shadow)">
+                <ellipse cx="226.52475842498527" cy="-131.66389651351403" rx="70" ry="35" fill="#E1F5FE" stroke="#2C3E50" stroke-width="2" />
+                <text x="226.52475842498527" y="-126.66389651351403" text-anchor="middle" font-size="14" font-weight="500" fill="#1E293B" style="" font-family="Segoe UI, sans-serif">product_height_cm</text>
+            </g>
+            
+            <g filter="url(#shadow)">
+                <ellipse cx="190.2113032590307" cy="-49.44271909999163" rx="70" ry="35" fill="#E1F5FE" stroke="#2C3E50" stroke-width="2" />
+                <text x="190.2113032590307" y="-44.44271909999163" text-anchor="middle" font-size="14" font-weight="500" fill="#1E293B" style="" font-family="Segoe UI, sans-serif">product_width_cm</text>
+            </g>
+            
+            <g filter="url(#shadow)">
+                <ellipse cx="1262.2951628525052" cy="-195.03825729521998" rx="70" ry="35" fill="#E1F5FE" stroke="#2C3E50" stroke-width="2" />
+                <text x="1262.2951628525052" y="-190.03825729521998" text-anchor="middle" font-size="14" font-weight="500" fill="#1E293B" style="" font-family="Segoe UI, sans-serif">email</text>
+            </g>
+            
+            <g filter="url(#shadow)">
+                <ellipse cx="1218.0669160366772" cy="-66.45469053528514" rx="70" ry="35" fill="#E1F5FE" stroke="#2C3E50" stroke-width="2" />
+                <text x="1218.0669160366772" y="-61.45469053528514" text-anchor="middle" font-size="14" font-weight="500" fill="#1E293B" style="" font-family="Segoe UI, sans-serif">name</text>
+            </g>
+            
+            <g filter="url(#shadow)">
+                <ellipse cx="1422.78229330624" cy="-158.9585447577242" rx="70" ry="35" fill="#E1F5FE" stroke="#2C3E50" stroke-width="2" />
+                <text x="1422.78229330624" y="-153.9585447577242" text-anchor="middle" font-size="14" font-weight="500" fill="#1E293B" style="" font-family="Segoe UI, sans-serif">password</text>
+            </g>
+            
+            <g filter="url(#shadow)">
+                <ellipse cx="789.034568419788" cy="-212.37377710262004" rx="70" ry="35" fill="#E1F5FE" stroke="#2C3E50" stroke-width="2" />
+                <text x="789.034568419788" y="-207.37377710262004" text-anchor="middle" font-size="14" font-weight="500" fill="#1E293B" style="" font-family="Segoe UI, sans-serif">phone_number</text>
+            </g>
+            
+            <g filter="url(#shadow)">
+                <ellipse cx="1589.3123720231267" cy="-165.04220221308688" rx="70" ry="35" fill="#E1F5FE" stroke="#2C3E50" stroke-width="2" />
+                <text x="1589.3123720231267" y="-160.04220221308688" text-anchor="middle" font-size="14" font-weight="500" fill="#1E293B" style="text-decoration: underline;" font-family="Segoe UI, sans-serif">id</text>
+            </g>
+            
+            <g filter="url(#shadow)">
+                <ellipse cx="1218.0669160366772" cy="-66.45469053528514" rx="70" ry="35" fill="#E1F5FE" stroke="#2C3E50" stroke-width="2" />
+                <text x="1218.0669160366772" y="-61.45469053528514" text-anchor="middle" font-size="14" font-weight="500" fill="#1E293B" style="" font-family="Segoe UI, sans-serif">name</text>
+            </g>
+            
+            <g filter="url(#shadow)">
+                <ellipse cx="1262.2951628525052" cy="-195.03825729521998" rx="70" ry="35" fill="#E1F5FE" stroke="#2C3E50" stroke-width="2" />
+                <text x="1262.2951628525052" y="-190.03825729521998" text-anchor="middle" font-size="14" font-weight="500" fill="#1E293B" style="" font-family="Segoe UI, sans-serif">email</text>
+            </g>
+            
+            <g filter="url(#shadow)">
+                <ellipse cx="1422.78229330624" cy="-158.9585447577242" rx="70" ry="35" fill="#E1F5FE" stroke="#2C3E50" stroke-width="2" />
+                <text x="1422.78229330624" y="-153.9585447577242" text-anchor="middle" font-size="14" font-weight="500" fill="#1E293B" style="" font-family="Segoe UI, sans-serif">password</text>
+            </g>
+            
+            <g filter="url(#shadow)">
+                <ellipse cx="1589.3123720231267" cy="-165.04220221308688" rx="70" ry="35" fill="#E1F5FE" stroke="#2C3E50" stroke-width="2" />
+                <text x="1589.3123720231267" y="-160.04220221308688" text-anchor="middle" font-size="14" font-weight="500" fill="#1E293B" style="text-decoration: underline;" font-family="Segoe UI, sans-serif">id</text>
+            </g>
+            
+        <g filter="url(#shadow)">
+            <rect x="-1480.0" y="-30.0" width="160" height="60" fill="#C8E6C9" stroke="#2C3E50" stroke-width="2" />
+            <text x="-1400.0" y="6" text-anchor="middle" font-size="18" font-weight="600" fill="#1E293B" font-family="Segoe UI, sans-serif">feedback</text>
+        </g>
+        
+        <g filter="url(#shadow)">
+            <rect x="-780.0" y="-30.0" width="160" height="60" fill="#C8E6C9" stroke="#2C3E50" stroke-width="2" />
+            <text x="-700.0" y="6" text-anchor="middle" font-size="18" font-weight="600" fill="#1E293B" font-family="Segoe UI, sans-serif">olist_orders_dataset</text>
+        </g>
+        
+        <g filter="url(#shadow)">
+            <rect x="-80.0" y="-30.0" width="160" height="60" fill="#C8E6C9" stroke="#2C3E50" stroke-width="2" />
+            <text x="0.0" y="6" text-anchor="middle" font-size="18" font-weight="600" fill="#1E293B" font-family="Segoe UI, sans-serif">olist_products_dataset</text>
+        </g>
+        
+        <g filter="url(#shadow)">
+            <rect x="620.0" y="-30.0" width="160" height="60" fill="#C8E6C9" stroke="#2C3E50" stroke-width="2" />
+            <text x="700.0" y="6" text-anchor="middle" font-size="18" font-weight="600" fill="#1E293B" font-family="Segoe UI, sans-serif">students</text>
+        </g>
+        
+        <g filter="url(#shadow)">
+            <rect x="1320.0" y="-30.0" width="160" height="60" fill="#C8E6C9" stroke="#2C3E50" stroke-width="2" />
+            <text x="1400.0" y="6" text-anchor="middle" font-size="18" font-weight="600" fill="#1E293B" font-family="Segoe UI, sans-serif">users</text>
+        </g>
+        </svg>

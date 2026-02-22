@@ -1,21 +1,10 @@
-# Database Documentation: java_db
+# Database Documentation: ai_app
 
-Generated at: 2026-02-21T06:40:34.079564
+Generated at: 2026-02-22T05:11:06.009231
 
-## Table: feedback
-- Rows: 1
-- Columns: 3
-
-| Column | Type | Nullable | Key | Extra |
-|--------|------|----------|-----|-------|
-| Feedback | varchar | YES |  |  |
-| Name | varchar | YES |  |  |
-| Subject | varchar | YES |  |  |
-
-
-## Table: students
-- Rows: 8
-- Columns: 5
+## Table: users
+- Rows: 2
+- Columns: 4
 
 | Column | Type | Nullable | Key | Extra |
 |--------|------|----------|-----|-------|
@@ -23,6 +12,5 @@ Generated at: 2026-02-21T06:40:34.079564
 | id | int | YES |  |  |
 | name | varchar | YES |  |  |
 | password | varchar | YES |  |  |
-| phone_number | varchar | YES |  |  |
 
 

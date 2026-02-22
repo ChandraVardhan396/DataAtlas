@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Connect Database</title>
+<link rel="stylesheet" href="/static/dbconnect.css">
+</head>
+<body>
+
+<div class="db-wrapper">
+
+  <div class="db-card">
+
+    <!-- LEFT SIDE -->
+    <div class="left-panel">
+
+      <div class="db-tabs">
+        <button class="active" onclick="selectDB('snowflake', this)">MySql</button>
+        <button onclick="selectDB('postgres', this)">PostgreSQL</button>
+        <button onclick="selectDB('mongodb', this)">MongoDB</button>
+      </div>
+
+      <input type="text" id="username" placeholder="Root Username">
+<input type="password" id="password" placeholder="Password">
+<input type="text" id="database" placeholder="Database Name">
+
+      <button class="connect-btn" onclick="goToDashboard()">
+  Connect Database
+</button>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="right-panel">
+      <img id="dbImage" src="./static/assets/mysqllogo-removebg-preview.png">
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function selectDB(type, el){
+
+  // remove active from all
+  document.querySelectorAll(".db-tabs button")
+    .forEach(btn => btn.classList.remove("active"));
+
+  // add active to clicked
+  el.classList.add("active");
+
+  const img = document.getElementById("dbImage");
+
+  if(type === "snowflake"){
+    img.src = "./static/assets/mysqllogo-removebg-preview.png";
+  }
+  else if(type === "postgres"){
+    img.src = "./static/assets/psql_with_bg-removebg-preview.png";
+  }
+  else{
+    img.src = "./static/assets/mongo_with_bg-removebg-preview.png";
+  }
+}
+</script>
+
+<script>
+async function goToDashboard(){
+
+  const username = document.getElementById("username").value;
+  const password = document.getElementById("password").value;
+  const database = document.getElementById("database").value;
+
+  const response = await fetch("/connect-db", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      host: "localhost",
+      user: username,
+      password: password,
+      database: database
+    })
+  });
+
+  const result = await response.json();
+
+  if(result.status === "success"){
+    window.location.href = "/chat";
+  } else {
+    alert("Connection Failed: " + result.message);
+  }
+}
+</script>
+
+</body>
+</html>

@@ -231,57 +231,116 @@ def generate_sql(entity, filters):
 # ==========================
 # AI EXPLANATION GENERATOR
 # ==========================
-def generate_ai_explanation(result):
+def generate_ai_explanation(result, structured_query=None):
 
-    prompt = f"""
-You are a data analyst assistant.
+    table = result["table_name"]
+    total_rows = result["total_rows"]
+    match_count = result["match_count"]
+    rows = result["matching_rows_sample"]
 
-Explain this database result in simple human language.
+    explanation_lines = []
 
-Table: {result['table_name']}
-Total Rows: {result['total_rows']}
-Match Count: {result['match_count']}
+    # ------------------------------
+    # WHAT WAS SEARCHED
+    # ------------------------------
+    explanation_lines.append("Sure, let me explain the database result in simple terms:\n")
 
-Matching Rows:
-{json.dumps(result['matching_rows_sample'], indent=2)}
+    explanation_lines.append("### What Was Searched:")
 
-Explain:
-- What was searched
-- What was found
-- Whether duplicates exist
-- Any potential issue
-- Keep it easy to understand
-"""
+    if structured_query and structured_query.get("filters"):
+        filters = structured_query["filters"]
 
-    messages = [
-        {"role": "system", "content": "You explain database results clearly."},
-        {"role": "user", "content": prompt}
-    ]
+        filter_text = []
+        for f in filters:
+            filter_text.append(
+                f"{f['column']} {f['operator']} {f['value']}"
+            )
 
-    text = tokenizer.apply_chat_template(
-        messages,
-        tokenize=False,
-        add_generation_prompt=True
-    )
-
-    inputs = tokenizer(text, return_tensors="pt").to(model.device)
-
-    with torch.no_grad():
-        outputs = model.generate(
-            **inputs,
-            max_new_tokens=300,
-            temperature=0.3
+        explanation_lines.append(
+            f"A search was performed on the `{table}` table "
+            f"with the condition(s): {' AND '.join(filter_text)}."
+        )
+    else:
+        explanation_lines.append(
+            f"A search was performed on the `{table}` table."
         )
 
-    explanation = tokenizer.decode(
-        outputs[0][inputs.input_ids.shape[-1]:],
-        skip_special_tokens=True
+    # ------------------------------
+    # WHAT WAS FOUND
+    # ------------------------------
+    explanation_lines.append("\n### What Was Found:")
+    explanation_lines.append(
+        f"The table contains {total_rows} total rows."
+    )
+    explanation_lines.append(
+        f"The search returned {match_count} matching row(s)."
     )
 
+    # ------------------------------
+    # SHOW MATCH DETAILS
+    # ------------------------------
+    if rows:
+        explanation_lines.append("\n### Matching Row Details:")
+
+        for i, row in enumerate(rows, 1):
+            explanation_lines.append(f"\nMatch {i}:")
+            for key, value in row.items():
+                explanation_lines.append(f"- {key}: {value if value else 'Not provided'}")
+
+    # ------------------------------
+    # CHECK DUPLICATES
+    # ------------------------------
+    unique_rows = {tuple(r.items()) for r in rows}
+
+    explanation_lines.append("\n### Duplicates:")
+
+    if len(unique_rows) < match_count:
+        explanation_lines.append(
+            "Duplicate entries were detected. Some rows contain identical data."
+        )
+        explanation_lines.append(
+            "This may indicate repeated records in the dataset."
+        )
+    else:
+        explanation_lines.append(
+            "No duplicate entries were detected among the matching results."
+        )
+
+    # ------------------------------
+    # POTENTIAL ISSUES
+    # ------------------------------
+    explanation_lines.append("\n### Potential Issues:")
+
+    if match_count == 0:
+        explanation_lines.append(
+            "No matching records were found. The search criteria may be too strict."
+        )
+    elif len(unique_rows) < match_count:
+        explanation_lines.append(
+            "Duplicate records could cause confusion in reporting or analytics."
+        )
+    else:
+        explanation_lines.append(
+            "No immediate data quality issues were detected in the matching rows."
+        )
+
+    explanation_lines.append("\n### Summary:")
+    explanation_lines.append(
+        f"- Search performed on `{table}` table."
+    )
+    explanation_lines.append(
+        f"- {match_count} matching row(s) found out of {total_rows} total rows."
+    )
+
+    explanation = "\n".join(explanation_lines)
+
+    # ------------------------------
+    # SAVE LOG (same as before)
+    # ------------------------------
     entry = {
         "timestamp": datetime.utcnow().isoformat(),
-        "table": result['table_name'],
-        "match_count": result['match_count'],
+        "table": table,
+        "match_count": match_count,
         "explanation": explanation
     }
 
@@ -302,6 +361,37 @@ Explain:
 # ==========================
 # MAIN
 # ==========================
+
+def run_query(user_query: str):
+    schema_index = build_schema_index()
+
+    structured_query = extract_query_structure(user_query, schema_index)
+
+    if not structured_query:
+        return {"error": "Could not interpret query."}
+
+    entity = structured_query["entity"]
+    filters = structured_query["filters"]
+
+    result = search_table(entity, filters)
+
+    if not result or result["match_count"] == 0:
+        return {"error": "No matching rows found."}
+
+    sql = generate_sql(entity, filters)
+
+    save_structured_query(structured_query, sql)
+
+    explanation = generate_ai_explanation(result)
+
+    return {
+        "structured_query": structured_query,
+        "suggested_sql": sql,
+        "result": result,
+        "explanation": explanation
+    }
+
+
 if __name__ == "__main__":
 
     user_query = input("Ask your database question: ").strip()
@@ -343,7 +433,7 @@ if __name__ == "__main__":
         print(row)
 
     # Generate AI Explanation
-    explanation = generate_ai_explanation(result)
+    explanation = generate_ai_explanation(result, structured_query)
 
     print("\n========== AI EXPLANATION ==========")
     print(explanation)

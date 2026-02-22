@@ -12,5 +12,204 @@
             ]
         },
         "suggested_sql": "SELECT * FROM students WHERE name = 'Chandra';"
+    },
+    {
+        "timestamp": "2026-02-21T12:40:01.057131",
+        "structured_query": {
+            "entity": "students",
+            "filters": [
+                {
+                    "column": "name",
+                    "operator": "=",
+                    "value": "Chandra"
+                }
+            ]
+        },
+        "suggested_sql": "SELECT * FROM students WHERE name = 'Chandra';"
+    },
+    {
+        "timestamp": "2026-02-21T13:49:40.052055",
+        "structured_query": {
+            "entity": "students",
+            "filters": [
+                {
+                    "column": "name",
+                    "operator": "=",
+                    "value": "Chandra"
+                }
+            ]
+        },
+        "suggested_sql": "SELECT * FROM students WHERE name = 'Chandra';"
+    },
+    {
+        "timestamp": "2026-02-21T13:52:46.745715",
+        "structured_query": {
+            "entity": "students",
+            "filters": [
+                {
+                    "column": "name",
+                    "operator": "=",
+                    "value": "Chandra"
+                }
+            ]
+        },
+        "suggested_sql": "SELECT * FROM students WHERE name = 'Chandra';"
+    },
+    {
+        "timestamp": "2026-02-21T13:55:13.171275",
+        "structured_query": {
+            "entity": "students",
+            "filters": [
+                {
+                    "column": "name",
+                    "operator": "=",
+                    "value": "Chandra"
+                }
+            ]
+        },
+        "suggested_sql": "SELECT * FROM students WHERE name = 'Chandra';"
+    },
+    {
+        "timestamp": "2026-02-21T14:27:29.142942",
+        "structured_query": {
+            "entity": "students",
+            "filters": [
+                {
+                    "column": "name",
+                    "operator": "=",
+                    "value": "Chandra"
+                }
+            ]
+        },
+        "suggested_sql": "SELECT * FROM students WHERE name = 'Chandra';"
+    },
+    {
+        "timestamp": "2026-02-21T15:51:21.277855",
+        "structured_query": {
+            "entity": "students",
+            "filters": [
+                {
+                    "column": "name",
+                    "operator": "=",
+                    "value": "Chandra"
+                }
+            ]
+        },
+        "suggested_sql": "SELECT * FROM students WHERE name = 'Chandra';"
+    },
+    {
+        "timestamp": "2026-02-21T15:53:10.079625",
+        "structured_query": {
+            "entity": "feedback",
+            "filters": [
+                {
+                    "column": "Subject",
+                    "operator": "=",
+                    "value": "math"
+                }
+            ]
+        },
+        "suggested_sql": "SELECT * FROM feedback WHERE Subject = 'math';"
+    },
+    {
+        "timestamp": "2026-02-21T17:25:33.882205",
+        "structured_query": {
+            "entity": "students",
+            "filters": [
+                {
+                    "column": "name",
+                    "operator": "=",
+                    "value": "Chandra"
+                }
+            ]
+        },
+        "suggested_sql": "SELECT * FROM students WHERE name = 'Chandra';"
+    },
+    {
+        "timestamp": "2026-02-21T18:35:41.403545",
+        "structured_query": {
+            "entity": "students",
+            "filters": [
+                {
+                    "column": "name",
+                    "operator": "=",
+                    "value": "Chandra"
+                }
+            ]
+        },
+        "suggested_sql": "SELECT * FROM students WHERE name = 'Chandra';"
+    },
+    {
+        "timestamp": "2026-02-21T18:38:09.180936",
+        "structured_query": {
+            "entity": "students",
+            "filters": [
+                {
+                    "column": "name",
+                    "operator": "LIKE",
+                    "value": "CA%"
+                }
+            ]
+        },
+        "suggested_sql": "SELECT * FROM students WHERE name LIKE '%CA%%';"
+    },
+    {
+        "timestamp": "2026-02-21T18:53:03.318810",
+        "structured_query": {
+            "entity": "students",
+            "filters": [
+                {
+                    "column": "name",
+                    "operator": "=",
+                    "value": "Chandra"
+                }
+            ]
+        },
+        "suggested_sql": "SELECT * FROM students WHERE name = 'Chandra';"
+    },
+    {
+        "timestamp": "2026-02-22T03:25:08.444082",
+        "structured_query": {
+            "entity": "students",
+            "filters": [
+                {
+                    "column": "name",
+                    "operator": "LIKE",
+                    "value": "C%A"
+                }
+            ]
+        },
+        "suggested_sql": "SELECT * FROM students WHERE name LIKE '%C%A%';"
+    },
+    {
+        "timestamp": "2026-02-22T03:29:44.732284",
+        "structured_query": {
+            "entity": "students",
+            "filters": [
+                {
+                    "column": "name",
+                    "operator": "LIKE",
+                    "value": "C%A"
+                }
+            ]
+        },
+        "suggested_sql": "SELECT * FROM students WHERE name LIKE '%C%A%';"
+    },
+    {
+        "timestamp": "2026-02-22T04:18:50.595356",
+        "structured_query": {
+            "entity": "students",
+            "filters": [
+                {
+                    "column": "name",
+                    "operator": "=",
+                    "value": "Chandra"
+                }
+            ],
+            "keywords": [
+                "Chandra"
+            ]
+        },
+        "suggested_sql": "SELECT * FROM students WHERE name = 'Chandra';"
     }
 ]
