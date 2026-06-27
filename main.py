@@ -87,8 +87,8 @@ templates = Jinja2Templates(directory="templates")
 db = mysql.connector.connect(
     host="localhost",
     user="root",
-    password="Chanmcrt@321",
-    database="ai_app"
+    password="Password",
+    database="Database"
 )
 cursor = db.cursor()
 
